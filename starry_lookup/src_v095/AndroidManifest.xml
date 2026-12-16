@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.starry.lookup" android:versionCode="19" android:versionName="0.9.6">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="com.starry.eudicai.USE" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <queries><package android:name="com.eusoft.eudic" /><package android:name="com.starry.caption" /></queries>
+    <application android:label="群星学习" android:icon="@android:drawable/ic_menu_search" android:allowBackup="false"
+        android:usesCleartextTraffic="true">
+        <activity android:name=".MainActivity" android:exported="true" android:label="群星学习" android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <service android:name=".LookupService" android:exported="true" android:label="群星学习"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/a11y" />
+        </service>
+        <activity android:name=".ShareActivity" android:exported="true" android:label="收进群星"
+            android:theme="@android:style/Theme.Material.Dialog.NoActionBar" android:excludeFromRecents="true" android:taskAffinity=""
+            android:windowSoftInputMode="stateVisible|adjustResize">
+            <intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.PROCESS_TEXT" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
+        </activity>
+        <service android:name=".LookupTile" android:exported="true" android:label="取词"
+            android:icon="@android:drawable/ic_menu_search"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+    </application>
+</manifest>

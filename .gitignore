@@ -1,0 +1,30 @@
+# 安装包、系统库与签名文件（不入仓）
+*.apk
+*.ap_
+*.dex
+*.class
+*.jar
+*.keystore
+*.jks
+
+# 归档与分片产物
+*.tgz
+*.tar.gz
+*.zip
+*.part*
+_old/
+_parts/
+build/
+
+# 临时截图与日志
+_shots/
+shot.png
+*.log
+*.bak*
+
+# Python / 系统缓存
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

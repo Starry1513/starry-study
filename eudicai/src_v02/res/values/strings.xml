@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">群星·欧路 AI</string>
+  <string name="desc">让群星取词调用欧路自己的 AI 语境解释（只在点词时请求一次）</string>
+  <string-array name="scope"><item>com.eusoft.eudic</item></string-array>
+</resources>
